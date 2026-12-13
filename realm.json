@@ -1,0 +1,56 @@
+{
+  "realm": "document-sso",
+  "enabled": true,
+  "sslRequired": "none",
+  "users": [
+    {
+      "username": "student",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Student",
+      "email": "student@example.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "student-demo-only",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "service-a",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "local-demo-secret-a",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5001/callback"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:5001/",
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "service-b",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "local-demo-secret-b",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5002/callback"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:5002/",
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ]
+}

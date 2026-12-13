@@ -1,0 +1,29 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.5.7
+    command: start-dev --import-realm --hostname=http://localhost:8080
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin-demo-only
+    ports: ['127.0.0.1:8080:8080']
+    volumes:
+      - ./realm.json:/opt/keycloak/data/import/realm.json:ro
+      - kcdata:/opt/keycloak/data
+  service-a:
+    build: .
+    environment:
+      ROLE: a
+    ports: ['127.0.0.1:5001:5000']
+    volumes: ['keys:/keys', 'publickeys:/publickeys']
+    depends_on: [keycloak]
+  service-b:
+    build: .
+    environment:
+      ROLE: b
+    ports: ['127.0.0.1:5002:5000']
+    volumes: ['publickeys:/publickeys:ro']
+    depends_on: [keycloak]
+volumes:
+  kcdata:
+  keys:
+  publickeys:
